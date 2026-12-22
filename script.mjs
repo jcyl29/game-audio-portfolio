@@ -25,22 +25,31 @@ document.addEventListener('keydown', event => {
   }
 });
 
+function soundcloudLink(project) {
+  if (project.soundcloudUrl) return project.soundcloudUrl;
+  if (!project.soundcloudId) return '';
+  return 'https://w.soundcloud.com/player/?url=' +
+    encodeURIComponent('https://api.soundcloud.com/tracks/' + project.soundcloudId);
+}
+
+function mediaLink(label, href) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = label;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
 document.querySelectorAll('[data-dialog]').forEach(button => {
   const dialog = document.getElementById(button.dataset.dialog);
   const project = projects[dialog.dataset.project];
   const slot = dialog.querySelector('[data-video-slot]');
   const soundcloud = dialog.querySelector('[data-soundcloud]');
 
-  if (project.soundcloudUrl || project.soundcloudId) {
-    const link = document.createElement('a');
-    link.href = project.soundcloudUrl || (
-      'https://w.soundcloud.com/player/?url=' +
-      encodeURIComponent('https://api.soundcloud.com/tracks/' + project.soundcloudId)
-    );
-    link.textContent = 'Listen on SoundCloud ↗';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    soundcloud.replaceWith(link);
+  const audioUrl = soundcloudLink(project);
+  if (audioUrl) {
+    soundcloud.replaceWith(mediaLink('Listen on SoundCloud ↗', audioUrl));
   }
 
   button.addEventListener('click', () => {
@@ -59,4 +68,16 @@ document.querySelectorAll('[data-dialog]').forEach(button => {
     slot.textContent = 'Video coming soon';
     button.focus();
   });
+});
+
+document.querySelectorAll('[data-additional-project]').forEach(entry => {
+  const project = projects[entry.dataset.additionalProject];
+  const media = entry.querySelector('[data-additional-media]');
+  const links = [];
+  if (project.videoId) {
+    links.push(mediaLink('Watch on YouTube ↗', 'https://www.youtube.com/watch?v=' + encodeURIComponent(project.videoId)));
+  }
+  const audioUrl = soundcloudLink(project);
+  if (audioUrl) links.push(mediaLink('Listen on SoundCloud ↗', audioUrl));
+  if (links.length) media.replaceChildren(...links.flatMap((link, index) => index ? [' · ', link] : [link]));
 });

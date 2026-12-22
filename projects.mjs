@@ -12,5 +12,17 @@ export const projects = {
     videoId: '',
     soundcloudId: '',
     soundcloudUrl: ''
+  },
+  'perpetual-motion': {
+    title: 'Perpetual Motion — György Kurtág',
+    videoId: '',
+    soundcloudId: '',
+    soundcloudUrl: ''
+  },
+  'axelay': {
+    title: 'Axelay — Cosmic Dance',
+    videoId: '',
+    soundcloudId: '',
+    soundcloudUrl: ''
   }
 };
