@@ -16,7 +16,8 @@ Open [http://localhost:8765](http://localhost:8765).
 
 - Edit the name, hero, About, and contact placeholders in `index.html`.
 - Edit project descriptions in the dialogs in `index.html` and the sections in `breakdown.html`.
-- Edit `projects.mjs` to set each project's YouTube `videoId`, SoundCloud `soundcloudId` (track ID), or `soundcloudUrl` (public track URL). Leave missing values empty for placeholders. A public URL takes precedence over the track ID. Featured videos load when the dialog opens. Additional Work entries show simple media links when configured.
+- Edit `projects.mjs` to set each project's YouTube `videoId`, SoundCloud `soundcloudId` (track ID), or `soundcloudUrl` (public track URL). Leave missing values empty for placeholders. A public URL takes precedence over the track ID. Players load when a featured dialog or Additional Work entry opens. SoundCloud URLs are resolved through oEmbed, so a shared URL is sufficient. Add a YouTube video ID for inline video playback.
+- You can also paste SoundCloud's complete iframe into `soundcloudEmbed` using a JavaScript template literal (backticks). This takes precedence over the URL and ID. HTML entities such as `&amp;` are decoded automatically. Use the Share → Embed code from SoundCloud.
 - Replace the original placeholder illustrations in `assets/` with project thumbnails. Update the image paths and dimensions in `index.html` if needed.
 - Replace the Discord and email placeholder text with links to the supplied contact details before launch.
 - Adjust colors, typography, and breakpoints in `styles.css`.

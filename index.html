@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#10111b">
   <meta name="description" content="Justin is a game composer and sound designer seeking creative collaborations with indie developers and game-jam teams.">
   <title>Justin — Game Composer &amp; Sound Designer</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="script.mjs"></script>
+  <link rel="stylesheet" href="styles.css?v=featured-audio-heading">
+  <script type="module" src="script.mjs?v=mobile-dialog-3"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
                 </span>
               </summary>
               <p>A live classroom video from Piano Literature class. Reading the score while playing, I focus on the repeating ascending and descending pattern, steady rhythm, and reading fluency.</p>
-              <p class="media-placeholder" data-additional-media>Classroom video coming soon.</p>
+              <div class="media-placeholder" data-additional-media>Classroom video coming soon.</div>
             </details>
           </article>
           <article class="additional-entry" data-additional-project="axelay">
@@ -78,7 +78,7 @@
                 </span>
               </summary>
               <p>A reinterpretation of the music exploring synthesis through a Reaktor instrument I built for the exercise. Some transitions sound unnatural, and the study remains a work in progress.</p>
-              <p class="media-placeholder" data-additional-media>Audio coming soon.</p>
+              <div class="media-placeholder" data-additional-media>Audio coming soon.</div>
             </details>
           </article>
         </div>
@@ -107,14 +107,21 @@
       <div class="video-slot" data-video-slot>Video coming soon</div>
       <p class="eyebrow">Audio Reimagining</p>
       <h2 id="star-fox-title">Star Fox</h2>
-      <div class="prose">
-        <h3>Overview</h3>
-        <p>A complete audio reimagining of a scene from Star Fox (1993), featuring original music and sound design. This is an independent reimagining.</p>
-        <h3>Music and sound design</h3>
-        <p>I composed original music and created sound effects, including lasers and explosions. Character vocalizations and radio-style processing help bring the scene to life. A subtle nod to the Corneria theme is an Easter egg within the original composition.</p>
+      <div class="prose dialog-prose">
+        <div class="dialog-overview">
+          <h3>Overview</h3>
+          <p>A complete audio reimagining of a scene from Star Fox (1993), featuring original music and sound design. This is an independent reimagining.</p>
+        </div>
+        <div class="dialog-details">
+          <h3>Music and sound design</h3>
+          <p>I composed original music and created sound effects, including lasers and explosions. Character vocalizations and radio-style processing help bring the scene to life. A subtle nod to the Corneria theme is an Easter egg within the original composition.</p>
+        </div>
       </div>
       <div class="dialog-links">
-        <span data-soundcloud>SoundCloud score coming soon</span>
+        <div class="soundcloud-slot">
+          <h3 class="soundcloud-heading">Instrumental version of the video (music only)</h3>
+          <div data-soundcloud></div>
+        </div>
         <a href="breakdown.html#star-fox">Project breakdown ↗</a>
       </div>
     </div>
@@ -125,22 +132,29 @@
       <div class="video-slot" data-video-slot>Video coming soon</div>
       <p class="eyebrow">Audio Reimagining</p>
       <h2 id="wukong-title">Black Myth: Wukong</h2>
-      <div class="prose">
-        <h3>Overview</h3>
-        <p>A complete audio reimagining of a five-minute animated sequence divided into 22 scenes, with orchestral arrangements, sound design, Foley, ambience, and character performances.</p>
-        <h3>Music arrangement and orchestration</h3>
-        <p>I recreated and arranged substantial portions of Celestial Symphony from a fan-made piano reduction transcribed into MIDI. I expanded it with Logic Pro strings, brass, woodwinds, and percussion, comparing the reduction with the recording to identify missing percussion. I transcribed Unfinished by ear with a pitch-detection tool. Approximately eight musical sections follow the animation. Instrument groups, bus routing, reverb sends, and automation shape the orchestral space and transitions.</p>
-        <h3>Sound design</h3>
-        <p>I layered creature vocalizations, impacts, magical effects, and environmental sounds. The monstrous bird combines hawk, walrus, and crocodile sounds. The nine-headed bird uses emu, hawk, and vulture layers, while the red snake combines snake hiss and puma sounds. Macaque and human vocalizations help form Wukong and his clones. Pitch shifting, time stretching, EQ, transient shaping, reverb, and spatial placement shape the sounds, including the effect of Wukong’s staff materializing from his ear.</p>
-        <h3>Foley</h3>
-        <p>I recorded movement, clothing, footsteps, and object interactions. Blanket recordings became cape movement. An oven tray, gravel, flooring, sponge, and water created a damp cave-floor surface. I also recorded ceramic bowls, glasses, hand claps, and footsteps.</p>
-        <h3>Voice acting and vocal design</h3>
-        <p>I performed the ending dialogue for Wukong, Erlang, and Buddha, processing the recordings with pitch shifting and reverb. Additional creature vocal efforts were designed from sourced animal and human sounds, edited and layered to fit the action.</p>
-        <h3>Ambience and mixing</h3>
-        <p>Environmental ambience and distinct reverb treatments establish continuity across locations. Instrument buses, reverb sends, automation, and spatial processing bring the mix together. Binaural panning follows moving creatures and combatants, including impacts that follow the circular movement of six combatants.</p>
+      <div class="prose dialog-prose">
+        <div class="dialog-overview">
+          <h3>Overview</h3>
+          <p>A complete audio reimagining of a five-minute animated sequence divided into 22 scenes, with orchestral arrangements, sound design, Foley, ambience, and character performances.</p>
+        </div>
+        <div class="dialog-details">
+          <h3>Music arrangement and orchestration</h3>
+          <p>I recreated and arranged substantial portions of Celestial Symphony from a fan-made piano reduction transcribed into MIDI. I expanded it with Logic Pro strings, brass, woodwinds, and percussion, comparing the reduction with the recording to identify missing percussion. I transcribed Unfinished by ear with a pitch-detection tool. Approximately eight musical sections follow the animation. Instrument groups, bus routing, reverb sends, and automation shape the orchestral space and transitions.</p>
+          <h3>Sound design</h3>
+          <p>I layered creature vocalizations, impacts, magical effects, and environmental sounds. The monstrous bird combines hawk, walrus, and crocodile sounds. The nine-headed bird uses emu, hawk, and vulture layers, while the red snake combines snake hiss and puma sounds. Macaque and human vocalizations help form Wukong and his clones. Pitch shifting, time stretching, EQ, transient shaping, reverb, and spatial placement shape the sounds, including the effect of Wukong’s staff materializing from his ear.</p>
+          <h3>Foley</h3>
+          <p>I recorded movement, clothing, footsteps, and object interactions. Blanket recordings became cape movement. An oven tray, gravel, flooring, sponge, and water created a damp cave-floor surface. I also recorded ceramic bowls, glasses, hand claps, and footsteps.</p>
+          <h3>Voice acting and vocal design</h3>
+          <p>I performed the ending dialogue for Wukong, Erlang, and Buddha, processing the recordings with pitch shifting and reverb. Additional creature vocal efforts were designed from sourced animal and human sounds, edited and layered to fit the action.</p>
+          <h3>Ambience and mixing</h3>
+          <p>Environmental ambience and distinct reverb treatments establish continuity across locations. Instrument buses, reverb sends, automation, and spatial processing bring the mix together. Binaural panning follows moving creatures and combatants, including impacts that follow the circular movement of six combatants.</p>
+        </div>
       </div>
       <div class="dialog-links">
-        <span data-soundcloud>SoundCloud score coming soon</span>
+        <div class="soundcloud-slot">
+          <h3 class="soundcloud-heading">Instrumental version of the video (music only)</h3>
+          <div data-soundcloud></div>
+        </div>
         <a href="breakdown.html#wukong">Project breakdown ↗</a>
       </div>
     </div>
