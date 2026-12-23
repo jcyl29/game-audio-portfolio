@@ -619,6 +619,10 @@ h3 {
   margin-top: 0;
 }
 
+.dialog-overview + .dialog-details {
+  margin-top: 8px;
+}
+
 body:has(dialog[open]) {
   overflow: hidden;
 }
