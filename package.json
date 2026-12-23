@@ -1,0 +1,13 @@
+{
+  "name": "game-audio-portfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.4.0",
+  "scripts": {
+    "format": "oxfmt \"**/*.{html,css,js,mjs}\"",
+    "format:check": "oxfmt --check \"**/*.{html,css,js,mjs}\""
+  },
+  "devDependencies": {
+    "oxfmt": "^0.84.0"
+  }
+}

@@ -12,6 +12,20 @@ python3 -m http.server 8765
 
 Open [http://localhost:8765](http://localhost:8765).
 
+## Development formatting
+
+Install the development tools with pnpm:
+
+```sh
+pnpm install
+pnpm format:check
+pnpm format
+```
+
+`format:check` reports formatting differences in HTML, CSS, JavaScript, and ES modules. `format` writes the formatted files. Oxfmt requires Node.js 20.19+ or 22.12+.
+
+The static site can be hosted without installing these tools.
+
 ## Customize
 
 - Edit the name, hero, About, and contact placeholders in `index.html`.
