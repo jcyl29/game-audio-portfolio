@@ -18,11 +18,12 @@ Install the development tools with pnpm:
 
 ```sh
 pnpm install
-pnpm format:check
+pnpm run check
 pnpm format
+pnpm run hooks:install
 ```
 
-`format:check` reports formatting differences in HTML, CSS, JavaScript, and ES modules. `format` writes the formatted files. Oxfmt requires Node.js 20.19+ or 22.12+.
+`check` runs Oxfmt formatting checks for HTML, CSS, JavaScript, and ES modules, followed by Oxlint for JavaScript. `format` writes formatted files. The optional `hooks:install` command enables the repository's pre-commit check in your local Git configuration. Use Node.js 20.19+ or 22.12+.
 
 The static site can be hosted without installing these tools.
 
