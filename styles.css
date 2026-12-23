@@ -270,7 +270,7 @@ h1 span {
   border-radius: 6px;
   text-decoration: none;
   background: #282235;
-  font-size: 14px;
+  font-size: clamp(17px, 2vw, 21px);
   font-weight: 600;
 }
 
