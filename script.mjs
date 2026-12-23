@@ -1,4 +1,5 @@
 import { projects } from './projects.mjs';
+import { youtube, soundcloud, mobileDialogQuery } from './config.mjs';
 
 const navigation = document.querySelector('.navigation');
 const toggle = navigation.querySelector('.menu-toggle');
@@ -25,79 +26,51 @@ document.addEventListener('keydown', event => {
   }
 });
 
-function soundcloudEmbedUrl(project) {
-  if (!project.soundcloudEmbed) return '';
-  // Accept iframe HTML copied from SoundCloud or a JSON-escaped string.
-  let html = project.soundcloudEmbed.trim();
-  try {
-    if (html.startsWith('"')) html = JSON.parse(html);
-  } catch {
-    // Continue with the copied HTML.
-  }
-  html = html.replace(/\\+"/g, '"').replace(/\\+'/g, "'");
-  const iframe = new DOMParser().parseFromString(html, 'text/html').querySelector('iframe');
-  if (!iframe) return '';
-  try {
-    const url = new URL(iframe.getAttribute('src'));
-    return url.origin === 'https://w.soundcloud.com' && url.pathname === '/player/'
-      ? url.href : '';
-  } catch {
-    return '';
-  }
-}
-
-function soundcloudSource(project) {
-  if (soundcloudEmbedUrl(project)) return soundcloudEmbedUrl(project);
-  if (project.soundcloudUrl) return project.soundcloudUrl;
-  return /^\d+$/.test(project.soundcloudId)
-    ? 'https://api.soundcloud.com/tracks/' + project.soundcloudId
-    : '';
+function createPlayer(src, title, settings) {
+  const iframe = document.createElement('iframe');
+  iframe.src = src;
+  iframe.title = title + ' ' + settings.titleSuffix;
+  iframe.allow = settings.allow;
+  if (settings.allowFullscreen) iframe.allowFullscreen = true;
+  if (settings.className) iframe.className = settings.className;
+  return iframe;
 }
 
 function videoPlayer(project) {
-  const iframe = document.createElement('iframe');
-  iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(project.videoId) + '?autoplay=1';
-  iframe.title = project.title + ' video';
-  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  iframe.allowFullscreen = true;
+  const url = new URL(encodeURIComponent(project.videoId), youtube.embedBaseUrl);
+  url.search = new URLSearchParams(youtube.parameters);
   const container = document.createElement('div');
   container.className = 'video-slot';
-  container.append(iframe);
+  container.append(createPlayer(url.href, project.title, youtube));
   return container;
 }
 
 async function loadSoundcloud(container, project) {
-  const source = soundcloudSource(project);
-  if (!source) return;
+  if (!project.soundcloudUrl) return;
   const player = document.createElement('div');
   player.textContent = 'Loading SoundCloud player…';
   container.replaceChildren(player);
+
   try {
-    let src = soundcloudEmbedUrl(project);
-    if (!src) {
-      const endpoint = new URL('https://soundcloud.com/oembed');
-      endpoint.searchParams.set('format', 'json');
-      endpoint.searchParams.set('url', source);
-      const response = await fetch(endpoint);
-      if (!response.ok) throw new Error('SoundCloud oEmbed unavailable');
-      const data = await response.json();
-      src = soundcloudEmbedUrl({ soundcloudEmbed: data.html });
+    const endpoint = new URL(soundcloud.oembedUrl);
+    endpoint.searchParams.set('format', soundcloud.oembedFormat);
+    endpoint.searchParams.set('url', project.soundcloudUrl);
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error('SoundCloud oEmbed unavailable');
+    const data = await response.json();
+    const markup = new DOMParser().parseFromString(data.html, 'text/html');
+    const src = markup.querySelector('iframe')?.getAttribute('src');
+    const url = new URL(src);
+    if (url.origin !== soundcloud.playerOrigin || url.pathname !== soundcloud.playerPath) {
+      throw new Error('Invalid SoundCloud player');
     }
-    if (!src) throw new Error('Invalid SoundCloud player');
-    const iframe = document.createElement('iframe');
-    const playerUrl = new URL(src);
-    playerUrl.searchParams.set('visual', 'false');
-    playerUrl.searchParams.set('show_artwork', 'false');
-    iframe.src = playerUrl.href;
-    iframe.className = 'soundcloud-player';
-    iframe.title = project.title + ' SoundCloud player';
-    iframe.allow = 'autoplay';
-    iframe.width = '100%';
-    iframe.height = '166';
-    player.replaceChildren(iframe);
+    for (const [key, value] of Object.entries(soundcloud.parameters)) {
+      url.searchParams.set(key, value);
+    }
+    player.replaceChildren(createPlayer(url.href, project.title, soundcloud));
   } catch {
     const link = document.createElement('a');
-    link.href = source;
+    link.href = project.soundcloudUrl;
     link.textContent = 'Open on SoundCloud ↗';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -113,14 +86,16 @@ document.querySelectorAll('[data-dialog]').forEach(button => {
 
   const overview = dialog.querySelector('.dialog-overview');
   const breakdown = dialog.querySelector('.dialog-links > a');
-  const mobile = matchMedia('(max-width: 600px)');
+  const mobile = matchMedia(mobileDialogQuery);
+  const dialogInner = dialog.querySelector('.dialog-inner');
 
   function fitOverview() {
     overview.hidden = false;
     if (!dialog.open || !mobile.matches) return;
     const bottom = breakdown.getBoundingClientRect().bottom -
       dialog.getBoundingClientRect().top + dialog.scrollTop;
-    overview.hidden = bottom + 16 > dialog.clientHeight;
+    const bottomPadding = parseFloat(getComputedStyle(dialogInner).paddingBottom);
+    overview.hidden = bottom + bottomPadding > dialog.clientHeight;
   }
 
   const observer = new ResizeObserver(fitOverview);
@@ -155,7 +130,7 @@ document.querySelectorAll('[data-additional-project]').forEach(entry => {
       return;
     }
     if (project.videoId) media.append(videoPlayer(project));
-    if (soundcloudSource(project)) {
+    if (project.soundcloudUrl) {
       const audio = document.createElement('div');
       audio.className = 'soundcloud-slot';
       media.append(audio);
